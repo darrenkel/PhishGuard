@@ -62,7 +62,7 @@ jobs:
             const installNotes = [
               "## Install PhishGuard in Chrome Developer Mode",
               "",
-              "1. Download the attached `${process.env.ZIP_NAME}` file from this release.",
+              `1. Download the attached \`${process.env.ZIP_NAME}\` file from this release.`,
               "2. Unzip it to a folder on your computer.",
               "3. Open Chrome and go to `chrome://extensions`.",
               "4. Turn on **Developer mode**.",
