@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PhishGuard Options</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #f6f8fb;
+        color: #17212b;
+        margin: 0;
+      }
+
+      main {
+        margin: 0 auto;
+        max-width: 760px;
+        padding: 32px 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        margin: 0 0 8px;
+      }
+
+      p {
+        color: #52616f;
+        margin: 0 0 24px;
+      }
+
+      section {
+        background: #ffffff;
+        border: 1px solid #dbe4ee;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        padding: 18px;
+      }
+
+      h2 {
+        font-size: 18px;
+        margin: 0 0 14px;
+      }
+
+      label {
+        align-items: center;
+        display: flex;
+        gap: 10px;
+        margin: 12px 0;
+      }
+
+      input[type="checkbox"] {
+        height: 18px;
+        width: 18px;
+      }
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      li {
+        align-items: center;
+        border-top: 1px solid #edf2f7;
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        padding: 12px 0;
+      }
+
+      code {
+        overflow-wrap: anywhere;
+      }
+
+      button {
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        min-height: 36px;
+        padding: 7px 12px;
+      }
+
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #8ab4f8;
+        outline-offset: 2px;
+      }
+
+      .danger {
+        background: #fff1f2;
+        border-color: #fecdd3;
+        color: #9f1239;
+      }
+
+      .empty {
+        color: #64748b;
+      }
+
+      .status {
+        color: #0f6b4b;
+        min-height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PhishGuard</h1>
+      <p>Local Gmail link checks. URLs never leave your browser.</p>
+
+      <section aria-labelledby="settings-title">
+        <h2 id="settings-title">Settings</h2>
+        <label>
+          <input id="openInNewTab" type="checkbox">
+          <span>Open links in a new tab</span>
+        </label>
+        <label>
+          <input id="alwaysShowFullUrl" type="checkbox">
+          <span>Always show full URL</span>
+        </label>
+      </section>
+
+      <section aria-labelledby="trusted-title">
+        <h2 id="trusted-title">Trusted domains</h2>
+        <ul id="trustedDomains"></ul>
+        <p id="emptyState" class="empty" hidden>No trusted domains yet.</p>
+      </section>
+
+      <section aria-labelledby="reset-title">
+        <h2 id="reset-title">Reset</h2>
+        <button id="resetAll" class="danger" type="button">Reset all settings</button>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

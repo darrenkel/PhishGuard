@@ -1,0 +1,233 @@
+#phishguard-modal-root,
+#phishguard-modal-root * {
+  box-sizing: border-box;
+}
+
+#phishguard-modal-root {
+  color: #17212b;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  position: fixed;
+  z-index: 2147483647;
+}
+
+.phishguard-overlay {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.58);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 24px;
+  position: fixed;
+}
+
+.phishguard-dialog {
+  background: #ffffff;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  box-shadow: 0 22px 70px rgba(15, 23, 42, 0.32);
+  max-height: min(720px, calc(100vh - 48px));
+  max-width: 640px;
+  outline: none;
+  overflow: auto;
+  padding: 24px;
+  width: min(640px, calc(100vw - 48px));
+}
+
+.phishguard-dialog:focus {
+  box-shadow: 0 0 0 3px #8ab4f8, 0 22px 70px rgba(15, 23, 42, 0.32);
+}
+
+.phishguard-dialog h1 {
+  color: #101820;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.phishguard-context {
+  color: #475569;
+  margin: 0 0 20px;
+}
+
+.phishguard-label {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.phishguard-sender {
+  margin-bottom: 16px;
+}
+
+.phishguard-sender-value {
+  background: #f8fafc;
+  border: 1px solid #dbe4ee;
+  border-radius: 8px;
+  color: #1e293b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+}
+
+.phishguard-sender-missing {
+  color: #64748b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.phishguard-hostname {
+  background: #fffbeb;
+  border: 1px solid #facc15;
+  border-radius: 8px;
+  color: #713f12;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+  padding: 12px 14px;
+}
+
+.phishguard-checklist,
+.phishguard-warnings ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.phishguard-checklist-label {
+  color: #334155;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.phishguard-checklist {
+  color: #334155;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.phishguard-url {
+  background: #f8fafc;
+  border: 1px solid #dbe4ee;
+  border-radius: 8px;
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  margin-bottom: 16px;
+  max-height: 140px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  white-space: normal;
+}
+
+.phishguard-url-compact {
+  max-height: 54px;
+}
+
+.phishguard-warnings {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  color: #7c2d12;
+  margin-bottom: 16px;
+  padding: 12px;
+}
+
+.phishguard-warnings strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.phishguard-warnings-empty {
+  background: #f8fafc;
+  border-color: #dbe4ee;
+  color: #475569;
+}
+
+.phishguard-trust {
+  align-items: center;
+  color: #334155;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.phishguard-trust input {
+  height: 16px;
+  width: 16px;
+}
+
+.phishguard-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.phishguard-button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 38px;
+  padding: 8px 14px;
+}
+
+.phishguard-button:focus-visible,
+.phishguard-trust input:focus-visible {
+  outline: 3px solid #8ab4f8;
+  outline-offset: 2px;
+}
+
+.phishguard-button-secondary {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #1f2937;
+}
+
+.phishguard-button-secondary:hover {
+  background: #f8fafc;
+}
+
+.phishguard-button-primary {
+  background: #0f6b4b;
+  color: #ffffff;
+}
+
+.phishguard-button-primary:hover {
+  background: #0b5c40;
+}
+
+@media (max-width: 520px) {
+  .phishguard-overlay {
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .phishguard-dialog {
+    max-height: calc(100vh - 24px);
+    padding: 18px;
+    width: calc(100vw - 24px);
+  }
+
+  .phishguard-hostname {
+    font-size: 20px;
+  }
+
+  .phishguard-actions {
+    flex-direction: column-reverse;
+  }
+
+  .phishguard-button {
+    width: 100%;
+  }
+}
